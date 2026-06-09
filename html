@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeatJhoys | Recuerdos Eternos con Inteligencia Artificial</title>
+    <meta name="description" content="Experiencias inmersivas y emocionales potenciadas por IA que convierten momentos especiales en historias inolvidables.">
+    
+    <!-- Google Fonts: Cinzel (Luxury Headings) & Montserrat (Modern Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           VARIABLES GLOBALES & RESET
+           ========================================= */
+        :root {
+            --bg-color: #050209; /* Negro ultra profundo con matiz de violeta nocturno */
+            --purple-primary: #8338ec; /* Púrpura brillante y lujoso */
+            --purple-glow: #a066ff;
+            --violet-dark: #3a0ca3; /* Violeta místico profundo */
+            --guindo-accent: #5c0d24; /* Guindo/Vino profundo elegante */
+            --guindo-bright: #931a38; /* Guindo brillante para contraste */
+            --text-pure: #FFFFFF;
+            --text-muted: #c3b5cd; /* Gris con tinte lavanda suave */
+            --glass-bg: rgba(13, 6, 20, 0.4);
+            --glass-border: rgba(131, 56, 236, 0.2);
+            --font-title: 'Cinzel', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(92, 13, 36, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(131, 56, 236, 0.15) 0%, transparent 45%);
+            background-attachment: fixed;
+            color: var(--text-pure);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           UTILIDADES (Glassmorphism, Botones, Animaciones)
+           ========================================= */
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(5, 2, 9, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .ambient-glow-text {
+            background: linear-gradient(135deg, var(--purple-glow) 0%, #c77dff 30%, var(--guindo-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(131, 56, 236, 0.4));
+        }
+
+        .btn-premium {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--purple-primary) 0%, var(--guindo-bright) 50%, var(--purple-primary) 100%);
+            background-size: 200% auto;
+            color: var(--text-pure);
+            font-family: var(--font-body);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 0 25px rgba(131, 56, 236, 0.35);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-premium:hover {
+            background-position: right center;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(131, 56, 236, 0.5), 0 0 15px rgba(147, 26, 56, 0.4);
+        }
+
+        .btn-premium:hover::before {
+            opacity: 1;
+        }
+
+        /* Scroll Reveal Animaciones */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-1 { transition-delay: 0.15s; }
+        .delay-2 { transition-delay: 0.3s; }
+        .delay-3 { transition-delay: 0.45s; }
+
+        /* =========================================
+           BARRA DE NAVEGACIÓN
+           ========================================= */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: rgba(5, 2, 9, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(131, 56, 236, 0.15);
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-pure);
+            text-decoration: none;
+            letter-spacing: 3px;
+            transition: var(--transition);
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, var(--purple-glow), var(--guindo-bright));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo:hover {
+            transform: scale(1.03);
+            text-shadow: 0 0 15px rgba(131, 56, 236, 0.3);
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 5%;
+            overflow: hidden;
+        }
+
+        #particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.85;
+        }
+
+        /* Ambient glow spots en el fondo */
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(131, 56, 236, 0.12) 0%, transparent 70%);
+            top: -10%;
+            left: -10%;
+            z-index: 1;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(92, 13, 36, 0.12) 0%, transparent 70%);
+            bottom: -15%;
+            right: -10%;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 950px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: clamp(2.8rem, 6.5vw, 5rem);
+            line-height: 1.15;
+            margin-bottom: 25px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.2vw, 1.25rem);
+            color: var(--text-muted);
+            margin-bottom: 45px;
+            max-width: 750px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           BENEFICIOS SECTION
+           ========================================= */
+        .section-padding {
+            padding: 140px 5%;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: var(--font-title);
+            font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+            margin-bottom: 80px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--purple-primary), var(--guindo-bright));
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .benefit-card {
+            padding: 50px 35px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .benefit-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(131, 56, 236, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(131, 56, 236, 0.4);
+            box-shadow: 0 20px 40px rgba(131, 56, 236, 0.15), 0 0 10px rgba(92, 13, 36, 0.1);
+        }
+
+        .benefit-card:hover::before {
+            opacity: 1;
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 25px;
+            fill: var(--purple-glow);
+            filter: drop-shadow(0 0 8px rgba(131, 56, 236, 0.5));
+            transition: var(--transition);
+        }
+
+        .benefit-card:hover .benefit-icon {
+            transform: scale(1.1) rotate(5deg);
+            fill: var(--guindo-bright);
+            filter: drop-shadow(0 0 12px rgba(147, 26, 56, 0.6));
+        }
+
+        .benefit-card h3 {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .benefit-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           CÓMO FUNCIONA (Timeline)
+           ========================================= */
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--purple-primary), var(--guindo-accent), transparent);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 70px;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            width: 85%;
+            padding: 40px;
+            position: relative;
+        }
+
+        .timeline-content:hover {
+            border-color: rgba(147, 26, 56, 0.4);
+            box-shadow: 0 15px 35px rgba(92, 13, 36, 0.2);
+        }
+
+        /* Timeline Node Dot */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: var(--bg-color);
+            border: 4px solid var(--purple-primary);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 20px var(--purple-glow);
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .timeline-item:nth-child(even)::after {
+            border-color: var(--guindo-bright);
+            box-shadow: 0 0 20px var(--guindo-bright);
+        }
+
+        .timeline-item:hover::after {
+            transform: translateY(-50%) scale(1.3);
+            background: var(--text-pure);
+        }
+
+        .timeline-item:nth-child(odd)::after { right: -11px; }
+        .timeline-item:nth-child(even)::after { left: -11px; }
+
+        .timeline-step {
+            color: var(--purple-glow);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .timeline-item:nth-child(even) .timeline-step {
+            color: var(--guindo-bright);
+        }
+
+        .timeline h3 {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .timeline p {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* =========================================
+           GALERÍA (Carousel)
+           ========================================= */
+        .gallery-container {
+            width: 100vw;
+            height: 65vh;
+            margin-left: -5%;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .gallery-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--bg-color) 0%, transparent 15%, transparent 85%, var(--bg-color) 100%);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .gallery-track {
+            display: flex;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+            height: 100%;
+        }
+
+        .gallery-item {
+            min-width: 100vw;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.45;
+            transform: scale(1);
+            transition: transform 8s cubic-bezier(0.16, 1, 0.3, 1), opacity 2s ease;
+        }
+
+        .gallery-item.active img {
+            transform: scale(1.08);
+            opacity: 0.7;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 60px;
+            left: 8%;
+            z-index: 6;
+            max-width: 600px;
+        }
+
+        .gallery-overlay h3 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            color: var(--text-pure);
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.9);
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .gallery-overlay h3::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--purple-primary), var(--guindo-bright));
+        }
+
+        /* =========================================
+           TESTIMONIOS
+           ========================================= */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 35px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(131, 56, 236, 0.4);
+            box-shadow: 0 20px 40px rgba(131, 56, 236, 0.12);
+            transform: translateY(-8px);
+        }
+
+        .stars {
+            color: var(--purple-glow);
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(160, 102, 255, 0.6);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: var(--text-pure);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .client-avatar {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 2px solid var(--guindo-bright);
+            box-shadow: 0 0 15px rgba(147, 26, 56, 0.4);
+            object-fit: cover;
+        }
+
+        .client-name {
+            font-weight: 600;
+            font-family: var(--font-title);
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .client-role {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* =========================================
+           OFERTA ESPECIAL (Countdown)
+           ========================================= */
+        .offer-section {
+            background: linear-gradient(rgba(5, 2, 9, 0.95), rgba(5, 2, 9, 0.95)), url('https://images.unsplash.com/photo-1516280440502-86928e461b61?auto=format&fit=crop&q=80&w=2000') center/cover fixed;
+            padding: 120px 5%;
+            text-align: center;
+            position: relative;
+        }
+
+        .offer-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(92, 13, 36, 0.15) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .offer-box {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 60px 40px;
+            border: 1px solid rgba(131, 56, 236, 0.3);
+            position: relative;
+            background: rgba(13, 6, 20, 0.75);
+            box-shadow: 0 25px 55px rgba(5, 2, 9, 0.9), 0 0 35px rgba(131, 56, 236, 0.15);
+        }
+
+        .offer-box h2 {
+            font-family: var(--font-title);
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .offer-box p {
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 45px 0;
+        }
+
+        .time-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 100px;
+        }
+
+        .time-box span:first-child {
+            font-family: var(--font-title);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--purple-glow) 0%, var(--guindo-bright) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(131, 56, 236, 0.3));
+            line-height: 1;
+        }
+
+        .time-box span:last-child {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-muted);
+            margin-top: 12px;
+            font-weight: 400;
+        }
+
+        /* =========================================
+           CTA FINAL
+           ========================================= */
+        .final-cta {
+            text-align: center;
+            padding: 160px 5%;
+            background: radial-gradient(circle at center, rgba(62, 12, 163, 0.15) 0%, rgba(92, 13, 36, 0.1) 50%, var(--bg-color) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .final-cta h2 {
+            font-family: var(--font-title);
+            font-size: clamp(2.5rem, 5.5vw, 4.2rem);
+            margin-bottom: 45px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.2;
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            border-top: 1px solid rgba(131, 56, 236, 0.1);
+            padding: 50px 5%;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background-color: #030105;
+        }
+
+        footer p {
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* =========================================
+           MEDIA QUERIES (Responsive)
+           ========================================= */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 0;
+            }
+            .timeline-item {
+                justify-content: flex-end;
+                padding-right: 0;
+                padding-left: 35px;
+                margin-bottom: 50px;
+            }
+            .timeline-item:nth-child(even) {
+                padding-left: 35px;
+            }
+            .timeline-item::after {
+                left: -11px !important;
+            }
+            .timeline-content {
+                width: 100%;
+                padding: 30px 20px;
+            }
+            .countdown {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+            .time-box {
+                min-width: 70px;
+            }
+            .time-box span:first-child {
+                font-size: 2.2rem;
+            }
+            .offer-box {
+                padding: 40px 20px;
+            }
+            .btn-premium {
+                padding: 15px 32px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav id="navbar">
+        <a href="#" class="logo">Beat<span>Jhoys</span></a>
+        <a href="https://tusitio.com/reserva" class="btn-premium" style="padding: 10px 25px; font-size: 0.75rem;">Reservar</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-content reveal">
+            <h1>Transformamos emociones en <span class="ambient-glow-text">recuerdos eternos</span></h1>
+            <p>Experiencias inmersivas potenciadas por Inteligencia Artificial que convierten momentos especiales en historias inolvidables.</p>
+            <a href="https://tusitio.com/reserva" class="btn-premium">Reservar Mi Experiencia</a>
+        </div>
+    </section>
+
+    <!-- Beneficios Section -->
+    <section class="section-padding" id="beneficios">
+        <h2 class="section-title reveal">El Arte de Recordar</h2>
+        <div class="benefits-grid">
+            <div class="benefit-card glass-panel reveal delay-1">
+                <svg class="benefit-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                </svg>
+                <h3>Experiencias Personalizadas</h3>
+                <p>Cada historia es única. Diseñamos un viaje sensorial a la medida de tus emociones más profundas.</p>
+            </div>
+            <div class="benefit-card glass-panel reveal delay-2">
+                <svg class="benefit-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 3L11.5 8.5L17 11L11.5 13.5L9 19L6.5 13.5L1 11L6.5 8.5L9 3ZM18 15L19.25 17.75L22 19L19.25 20.25L18 23L16.75 20.25L14 19L16.75 17.75L18 15Z"/>
+                </svg>
+                <h3>Tecnología IA Avanzada</h3>
+                <p>Nuestra IA de última generación da vida a voces, imágenes y melodías que trascienden el tiempo.</p>
+            </div>
+            <div class="benefit-card glass-panel reveal delay-3">
+                <svg class="benefit-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.46 20.04L12 21.35Z"/>
+                </svg>
+                <h3>Recuerdos Inolvidables</h3>
+                <p>Transformamos lo efímero en eterno. Homenajes y regalos que conmoverán el alma de tus seres queridos.</p>
+            </div>
+            <div class="benefit-card glass-panel reveal delay-1">
+                <svg class="benefit-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 8H20C20.5523 8 21 8.44772 21 9V21C21 21.5523 20.5523 22 20 22H4C3.44772 22 3 21.5523 3 21V9C3 8.44772 3.44772 8 4 8H6V7C6 3.68629 8.68629 1 12 1C15.3137 1 18 3.68629 18 7V8ZM16 8V7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7V8H16Z"/>
+                </svg>
+                <h3>Atención Premium</h3>
+                <p>Acompañamiento exclusivo en cada paso del proceso. Tu satisfacción y confidencialidad son nuestra prioridad absoluta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo Funciona Section -->
+    <section class="section-padding" style="background: rgba(131, 56, 236, 0.01);" id="proceso">
+        <h2 class="section-title reveal">El Proceso de Creación</h2>
+        <div class="timeline">
+            <div class="timeline-item reveal delay-1">
+                <div class="timeline-content glass-panel">
+                    <span class="timeline-step">Paso 01</span>
+                    <h3>Cuéntanos tu historia</h3>
+                    <p>En una sesión privada, recopilamos las emociones, anécdotas y detalles que hacen único a tu ser querido o momento especial.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal delay-2">
+                <div class="timeline-content glass-panel">
+                    <span class="timeline-step">Paso 02</span>
+                    <h3>Diseñamos la experiencia</h3>
+                    <p>Nuestros expertos curan el tono, la estética y el viaje narrativo, asegurando un resultado de calidad cinematográfica.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal delay-3">
+                <div class="timeline-content glass-panel">
+                    <span class="timeline-step">Paso 03</span>
+                    <h3>Creamos el contenido IA</h3>
+                    <p>Aplicamos nuestra tecnología propietaria para generar voces, música inmersiva y visuales deslumbrantes que conectan el corazón.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal delay-1">
+                <div class="timeline-content glass-panel">
+                    <span class="timeline-step">Paso 04</span>
+                    <h3>Vivimos el momento</h3>
+                    <p>Entregamos la experiencia final en un formato premium, lista para ser revelada y atesorada para siempre.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería Section (Carousel) -->
+    <section class="section-padding" style="padding-bottom: 0;">
+        <h2 class="section-title reveal">Momentos BeatJhoys</h2>
+        <div class="gallery-container reveal delay-1">
+            <div class="gallery-track" id="galleryTrack">
+                <div class="gallery-item active">
+                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=80&w=2000" alt="Experiencia en pareja">
+                    <div class="gallery-overlay">
+                        <h3>Aniversarios Inolvidables</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1530103862676-de8892ebe6bd?auto=format&fit=crop&q=80&w=2000" alt="Homenaje familiar">
+                    <div class="gallery-overlay">
+                        <h3>Homenajes que Trascienden</h3>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&q=80&w=2000" alt="Evento especial">
+                    <div class="gallery-overlay">
+                        <h3>Celebraciones Únicas</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonios Section -->
+    <section class="section-padding">
+        <h2 class="section-title reveal">Historias Reales</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card glass-panel reveal delay-1">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"BeatJhoys recreó la historia de mis padres con una precisión emocional que nos dejó sin palabras. Lloramos, reímos y guardaremos este recuerdo por siempre."</p>
+                <div class="client-info">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=150" alt="Cliente" class="client-avatar">
+                    <div>
+                        <div class="client-name">Elena R.</div>
+                        <div class="client-role">Homenaje de Aniversario</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card glass-panel reveal delay-2">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Nunca pensé que la inteligencia artificial pudiera transmitir tanta alma. El equipo superó cualquier expectativa de lujo y personalización."</p>
+                <div class="client-info">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=150" alt="Cliente" class="client-avatar">
+                    <div>
+                        <div class="client-name">David M.</div>
+                        <div class="client-role">Regalo Sorpresa</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card glass-panel reveal delay-3">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Una experiencia verdaderamente premium desde el primer contacto. El resultado final parece sacado de una superproducción de Hollywood exclusiva para mi familia."</p>
+                <div class="client-info">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=150" alt="Cliente" class="client-avatar">
+                    <div>
+                        <div class="client-name">Sofía L.</div>
+                        <div class="client-role">Evento Especial</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Oferta Especial -->
+    <section class="offer-section">
+        <div class="offer-box glass-panel reveal">
+            <h2 class="ambient-glow-text">Cupos limitados para este mes</h2>
+            <p>Debido al nivel de personalización y lujo de nuestras experiencias, solo aceptamos un número reducido de proyectos mensuales.</p>
+            
+            <div class="countdown" id="countdown">
+                <div class="time-box">
+                    <span id="days">00</span>
+                    <span>Días</span>
+                </div>
+                <div class="time-box">
+                    <span id="hours">00</span>
+                    <span>Horas</span>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">00</span>
+                    <span>Minutos</span>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">00</span>
+                    <span>Segundos</span>
+                </div>
+            </div>
+
+            <a href="https://tusitio.com/reserva" class="btn-premium">Asegurar Mi Cupo</a>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="final-cta">
+        <h2 class="reveal">Tu historia merece algo <span class="ambient-glow-text">extraordinario</span></h2>
+        <a href="https://tusitio.com/reserva" class="btn-premium reveal delay-1" style="font-size: 1.1rem; padding: 20px 50px;">Quiero Mi Experiencia</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 BeatJhoys. Todos los derechos reservados. Diseñado para emocionar.</p>
+    </footer>
+
+    <!-- =========================================
+         JAVASCRIPT PURO
+         ========================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Scroll Effects (Navbar y Reveal Elements)
+            const navbar = document.getElementById('navbar');
+            const revealElements = document.querySelectorAll('.reveal');
+
+            const handleScroll = () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            };
+
+            window.addEventListener('scroll', handleScroll);
+
+            // Intersection Observer para Animaciones de entrada
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Animar solo una vez
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+
+            // 2. Sistema de Partículas (Efecto Camuflado Púrpura, Violeta y Guindo)
+            const canvas = document.getElementById('particle-canvas');
+            const ctx = canvas.getContext('2d');
+            let particlesArray = [];
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                initParticles();
+            });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.size = Math.random() * 2.5;
+                    this.speedX = Math.random() * 0.4 - 0.2;
+                    this.speedY = Math.random() * 0.4 - 0.2;
+                    
+                    // Selección de colores místicas camufladas con el fondo negro
+                    const colors = [
+                        `rgba(131, 56, 236, ${Math.random() * 0.45})`, // Púrpura
+                        `rgba(92, 13, 36, ${Math.random() * 0.45})`,   // Guindo
+                        `rgba(160, 102, 255, ${Math.random() * 0.3})`, // Violeta claro glow
+                        `rgba(58, 12, 163, ${Math.random() * 0.5})`    // Azul Violeta profundo
+                    ];
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                }
+                update() {
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+
+                    // Rebotar en los bordes
+                    if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+                    if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+                }
+                draw() {
+                    ctx.fillStyle = this.color;
+                    ctx.shadowBlur = this.size * 2;
+                    ctx.shadowColor = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.shadowBlur = 0; // Reset canvas glow properties to keep performance high
+                }
+            }
+
+            function initParticles() {
+                particlesArray = [];
+                const numberOfParticles = (canvas.width * canvas.height) / 9500;
+                for (let i = 0; i < numberOfParticles; i++) {
+                    particlesArray.push(new Particle());
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < particlesArray.length; i++) {
+                    particlesArray[i].update();
+                    particlesArray[i].draw();
+                }
+                requestAnimationFrame(animateParticles);
+            }
+
+            initParticles();
+            animateParticles();
+
+
+            // 3. Galería Carousel Automático
+            const track = document.getElementById('galleryTrack');
+            const items = document.querySelectorAll('.gallery-item');
+            let currentIndex = 0;
+
+            function moveToNextSlide() {
+                items[currentIndex].classList.remove('active');
+                currentIndex = (currentIndex + 1) % items.length;
+                track.style.transform = `translateX(-${currentIndex * 100}vw)`;
+                items[currentIndex].classList.add('active');
+            }
+
+            // Cambiar imagen cada 6 segundos
+            setInterval(moveToNextSlide, 6000);
+
+
+            // 4. Temporizador de Cuenta Regresiva (Countdown)
+            // Establecer fecha a 7 días desde hoy
+            const countdownDate = new Date();
+            countdownDate.setDate(countdownDate.getDate() + 7);
+            const countdownTime = countdownDate.getTime();
+
+            const timer = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = countdownTime - now;
+
+                if (distance < 0) {
+                    clearInterval(timer);
+                    document.getElementById("countdown").innerHTML = "<div class='ambient-glow-text' style='font-size: 1.5rem; font-weight: 600;'>¡Oferta de temporada expirada! Contáctanos para disponibilidad.</div>";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = days.toString().padStart(2, '0');
+                document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+                document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+                document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            }, 1000);
+
+        });
+    </script>
+</body>
+</html>
