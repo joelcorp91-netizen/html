@@ -702,10 +702,97 @@
             letter-spacing: 1px;
         }
 
+        /* Barra Flotante de Redes Sociales */
+        .floating-socials {
+            position: fixed;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 101;
+        }
+
+        .social-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            transform: scale(1.15) translateX(-5px);
+            background: linear-gradient(135deg, var(--purple-primary) 0%, var(--guindo-bright) 100%);
+            border-color: var(--purple-glow);
+            box-shadow: 0 0 20px rgba(131, 56, 236, 0.6);
+        }
+
+        .social-btn:hover svg {
+            fill: #ffffff;
+        }
+
+        /* Redes Sociales en el Footer */
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .footer-socials a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .footer-socials a svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, var(--purple-primary) 0%, var(--guindo-bright) 100%);
+            border-color: var(--purple-glow);
+            box-shadow: 0 0 15px rgba(131, 56, 236, 0.5);
+        }
+
+        .footer-socials a:hover svg {
+            fill: #ffffff;
+        }
+
         /* =========================================
            MEDIA QUERIES (Responsive)
            ========================================= */
         @media (max-width: 768px) {
+            .floating-socials {
+                display: none;
+            }
             .timeline::before {
                 left: 0;
             }
@@ -746,6 +833,25 @@
     </style>
 </head>
 <body>
+
+    <!-- Barra de Redes Sociales Flotante (Desktop) -->
+    <div class="floating-socials">
+        <a href="https://www.instagram.com/iapartnerbeatjhoys?igsh=MzE3YnJuNzEyaGE=" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+        </a>
+        <a href="https://www.facebook.com/share/14fBkMtk5M6/" target="_blank" rel="noopener noreferrer" class="social-btn" title="Facebook">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+        </a>
+        <a href="https://www.tiktok.com/@iapartnerbeatjhoys?_r=1&_t=ZS-974THQl262U" target="_blank" rel="noopener noreferrer" class="social-btn" title="TikTok">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.02 1.59 4.23.97 1.2 2.37 2 3.93 2.23v3.83c-1.84-.02-3.64-.63-5.11-1.74a8.312 8.312 0 01-1.34-1.26v6.62c.04 1.88-.51 3.72-1.58 5.23a8.174 8.174 0 01-5.32 3.62c-2.3.44-4.71-.11-6.62-1.5A8.341 8.341 0 01.025 14.88c-.35-2.29.24-4.63 1.63-6.5a8.188 8.188 0 015.33-3.58v4.01c-.81.18-1.57.57-2.18 1.14a4.426 4.426 0 00-1.34 2.8c-.11 1.06.24 2.12.92 2.94.69.83 1.69 1.34 2.78 1.43 1.08.09 2.15-.22 2.97-.88a4.417 4.417 0 001.4-2.87V0h.01a.573.573 0 01-.01.02z"/>
+            </svg>
+        </a>
+    </div>
 
     <!-- Navegación -->
     <nav id="navbar">
@@ -937,6 +1043,24 @@
 
     <!-- Footer -->
     <footer>
+        <!-- Redes Sociales Integradas en el Pie de Página -->
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/iapartnerbeatjhoys?igsh=MzE3YnJuNzEyaGE=" target="_blank" rel="noopener noreferrer" title="Instagram">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+            </a>
+            <a href="https://www.facebook.com/share/14fBkMtk5M6/" target="_blank" rel="noopener noreferrer" title="Facebook">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+                </svg>
+            </a>
+            <a href="https://www.tiktok.com/@iapartnerbeatjhoys?_r=1&_t=ZS-974THQl262U" target="_blank" rel="noopener noreferrer" title="TikTok">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.02 1.59 4.23.97 1.2 2.37 2 3.93 2.23v3.83c-1.84-.02-3.64-.63-5.11-1.74a8.312 8.312 0 01-1.34-1.26v6.62c.04 1.88-.51 3.72-1.58 5.23a8.174 8.174 0 01-5.32 3.62c-2.3.44-4.71-.11-6.62-1.5A8.341 8.341 0 01.025 14.88c-.35-2.29.24-4.63 1.63-6.5a8.188 8.188 0 015.33-3.58v4.01c-.81.18-1.57.57-2.18 1.14a4.426 4.426 0 00-1.34 2.8c-.11 1.06.24 2.12.92 2.94.69.83 1.69 1.34 2.78 1.43 1.08.09 2.15-.22 2.97-.88a4.417 4.417 0 001.4-2.87V0h.01a.573.573 0 01-.01.02z"/>
+                </svg>
+            </a>
+        </div>
         <p>&copy; 2026 BeatJhoys. Todos los derechos reservados. Diseñado para emocionar.</p>
     </footer>
 
